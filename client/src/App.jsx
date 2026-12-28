@@ -1,3 +1,4 @@
+import FintechBackground from "./FintechBackground";
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import StatCard from "./components/StatCard";
@@ -1494,13 +1495,19 @@ if (activePage === "AI Assistant") {
     return <OverviewPage />;
   };
 
-  return (
+ return (
+  <>
+    <FintechBackground />
+
     <div className="app">
       <Sidebar />
 
-      <main className="main">{renderPage()}</main>
+      <main className="main">
+        {renderPage()}
+      </main>
     </div>
-  );
+  </>
+);
 }
 
 export default App;
