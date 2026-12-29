@@ -87,26 +87,40 @@ const handleAiSubmit = async () => {
   // FETCH ALL TRANSACTIONS
   // =========================================================
 
-  useEffect(() => {
-    fetch(`${API_URL}/api/transactions`)
-      .then((response) => response.json())
-      .then((data) => {
-        const formattedTransactions = data.map((transaction) => ({
-          id: transaction.transactionId,
-          amount: Number(transaction.amount),
-          method: transaction.paymentMethod,
-          status: transaction.status,
-          failureReason: transaction.failureReason,
-          customerName: transaction.customerName,
-          timestamp: transaction.timestamp,
-        }));
+  
+useEffect(() => {
+  fetch(`${API_URL}/api/transactions`)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Failed to fetch transactions");
+      }
+      return response.json();
+    })
+    .then((data) => {
+      const formattedTransactions = data.map((transaction) => ({
+        id: transaction.transactionId,
+        amount: Number(transaction.amount),
+        method: transaction.paymentMethod,
+        status: transaction.status,
+        failureReason: transaction.failureReason,
+        customerName: transaction.customerName,
+        timestamp: transaction.timestamp,
+      }));
 
-        setTransactions(formattedTransactions);
-      })
-      .catch((error) => {
-        console.error("Failed to fetch transactions:", error);
-      });
-  }, []);
+      // Show newest transactions first
+      formattedTransactions.sort(
+        (a, b) =>
+          new Date(b.timestamp).getTime() -
+          new Date(a.timestamp).getTime()
+      );
+
+      setTransactions(formattedTransactions);
+    })
+    .catch((error) => {
+      console.error("Failed to fetch transactions:", error);
+    });
+}, []);
+
 
   // =========================================================
   // FETCH OVERVIEW ANALYTICS
