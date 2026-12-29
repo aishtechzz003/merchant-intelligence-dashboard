@@ -144,17 +144,22 @@ useEffect(() => {
   // FETCH REVENUE
   // =========================================================
 
-  useEffect(() => {
-    fetch(
-`${API_URL}/api/revenue?period=${encodeURIComponent(period)}`    )
-      .then((response) => response.json())
-      .then((data) => {
-        setRevenue(data);
-      })
-      .catch((error) => {
-        console.error("Failed to fetch revenue:", error);
-      });
-  }, [period]);
+ useEffect(() => {
+  fetch(`${API_URL}/api/revenue?period=${encodeURIComponent(period)}`)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Failed to fetch revenue");
+      }
+      return response.json();
+    })
+    .then((data) => {
+      console.log("Updated revenue data:", data);
+      setRevenue(data);
+    })
+    .catch((error) => {
+      console.error("Failed to fetch revenue:", error);
+    });
+}, [period]);
 
   // =========================================================
   // HELPERS
